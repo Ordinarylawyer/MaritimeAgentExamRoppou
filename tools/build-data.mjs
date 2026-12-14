@@ -23,11 +23,6 @@ export function toHtml(line) {
   return s;
 }
 
-// HTML からタグを取り除いて、検索に使う文字列にする
-export function toText(html) {
-  return html.replace(/<[^>]*>/g, '');
-}
-
 // 検索用の正規化：全角英数字を半角に、カタカナの濁点等をまとめ、空白と約物を落とす
 export function norm(s) {
   return s.normalize('NFKC').toLowerCase().replace(/[\s　、。，．・「」『』（）()〔〕［］【】〈〉…―－\-‐–—_'"`･｡｢｣､]/g, '');
