@@ -1,0 +1,7 @@
+# 作られるもの（markdown/ と pdf/ から tools/ が作る）
+site/js/data.mjs
+site/pdf/
+site/og-image.png
+node_modules/
+.DS_Store
+__pycache__/

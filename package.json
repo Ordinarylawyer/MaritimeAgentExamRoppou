@@ -1,0 +1,11 @@
+{
+  "name": "maritime-agent-exam-roppou",
+  "private": true,
+  "description": "海事代理士試験 法令集（民法を除く19科目）の条文検索・ダウンロードのページ",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "build": "node tools/build-site.mjs",
+    "start": "node tools/build-site.mjs && python3 -m http.server -d site 8000"
+  }
+}

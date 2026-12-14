@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- 外部との通信をしない約束：読み込むのはこのサイトのファイルだけ。検索はブラウザの中だけで行う -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海事代理士試験 法令集　条文検索・ダウンロード</title>
+<meta name="description" content="海事代理士試験の筆記・口述の対象法令（民法を除く19科目）の条文に、平成29年度〜令和8年度の出題実績・問題文・模範解答を書き込んだ法令集です。条文をその場で検索でき、印刷・製本用のPDFをダウンロードできます。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://ordinarylawyer.github.io/MaritimeAgentExamRoppou/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="海事代理士試験 法令集　条文検索・ダウンロード">
+<meta property="og:description" content="民法を除く19科目の条文に、平成29年度〜令和8年度の出題実績・問題文・模範解答を書き込んだ法令集。条文を検索でき、印刷・製本用のPDFをダウンロードできます。">
+<meta property="og:url" content="https://ordinarylawyer.github.io/MaritimeAgentExamRoppou/">
+<meta property="og:image" content="https://ordinarylawyer.github.io/MaritimeAgentExamRoppou/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="「海事代理士試験 法令集」の題字と、網掛けで出題実績を示した条文の見本">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="favicon.svg" alt="" width="34" height="34"><span>海事代理士試験 法令集<small>条文に出題実績を書き込んだ六法（民法を除く19科目）</small></span></div>
+  <div class="right">
+    <a class="btn light" href="#dl">ダウンロード</a>
+    <a class="btn light" href="https://github.com/Ordinarylawyer/MaritimeAgentExamRoppou" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</header>
+<p class="privacy">条文は、このページを開いたときにまとめて読み込みます。検索はブラウザの中だけで行い、入力した語をどこにも送りません。</p>
+
+<main>
+  <section class="card" id="find">
+    <h2>条文を探す</h2>
+    <div class="search">
+      <label class="q"><span>言葉・条</span>
+        <input type="search" id="q" autocomplete="off" placeholder="例：堪航性／船籍港／船舶法4条／船舶安全法 第4条の2">
+      </label>
+      <label><span>科目</span><select id="law"></select></label>
+      <label><span>出題年度</span><select id="year"></select></label>
+    </div>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="marked"><span>出題実績（網掛け）のある条文だけ</span></label>
+      <label class="check"><input type="checkbox" id="withq" checked><span>問題文・模範解答も探す</span></label>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="hint">空白で区切ると、そのすべてを含む条文を探します。「4条」「第23条の39」のように書くと、その条だけを探します。</p>
+    <div id="results" aria-live="polite"><noscript>JavaScript を有効にしてください。条文の検索はブラウザの中だけで行っています。</noscript></div>
+    <div class="more"><button type="button" class="btn" id="more" hidden>続きを表示</button></div>
+  </section>
+
+  <section class="card" id="dl">
+    <h2>ダウンロード（PDF）</h2>
+    <p>内容はどれも同じ法令集です。読むだけなら「本体」、印刷して製本するなら「A3くるみ製本用」を使ってください。</p>
+    <ul class="files" id="files"></ul>
+    <p class="hint">本文の正本は <a href="https://github.com/Ordinarylawyer/MaritimeAgentExamRoppou/tree/main/markdown" target="_blank" rel="noopener noreferrer">GitHub の markdown</a> です。PDF はそこから組んでいます。</p>
+  </section>
+
+  <section class="card" id="about">
+    <h2>この法令集について</h2>
+    <ul class="about">
+      <li>筆記試験・口述試験で出題実績のある条・項・号を<mark>網掛け</mark>で示しています。</li>
+      <li><span class="lab">【　】</span>は出題年度と問題番号です（例：<span class="lab">【R8-1(1)ア】</span>＝令和8年度第1問(1)ア、<span class="lab">【R8口述】</span>＝令和8年度口述試験）。</li>
+      <li><u><b>下線＋太字</b></u>は書き取りの対象、<u>下線</u>は語群から選ぶ対象になった文言です。</li>
+      <li>◇は筆記試験の実際の問題文（〔　〕が空欄、末尾の（答：…）が模範解答）、◆は口述試験の実際の問題です。</li>
+      <li>上位法令の関連条文の次に、関係する政省令を載せています（検索結果では条名の前に政省令名が付きます）。</li>
+      <li>民法は、条文数が多い一方で満遍なく出題されること、改正が頻繁で過去の問題を使いにくいことから載せていません。</li>
+    </ul>
+    <p class="src">出典：国土交通省「海事代理士試験」<a href="https://www.mlit.go.jp/about/file000049.html" target="_blank" rel="noopener noreferrer">https://www.mlit.go.jp/about/file000049.html</a>。過去の試験問題及び模範解答は、<a href="https://www.mlit.go.jp/link.html" target="_blank" rel="noopener noreferrer">国土交通省のリンク・著作権・免責事項</a>のとおり<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に従って利用しています。条文は e-Gov 法令検索の法令データによります。</p>
+    <p class="src">自習用に作ったものです。正確性を保証するものではありませんので、実際の手続・受験に当たっては必ず原典に当たってください。誤りに気づかれたときは <a href="https://github.com/Ordinarylawyer/MaritimeAgentExamRoppou/issues" target="_blank" rel="noopener noreferrer">GitHub の Issue</a> でお知らせください。</p>
+  </section>
+</main>
+
+<footer>
+  <p id="built"></p>
+  <p><a href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer">民事実務の Web アプリ</a>　／　<a href="https://github.com/Ordinarylawyer/MaritimeAgentExamRoppou" target="_blank" rel="noopener noreferrer">GitHub: MaritimeAgentExamRoppou</a></p>
+</footer>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>
