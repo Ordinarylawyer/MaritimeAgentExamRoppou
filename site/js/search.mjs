@@ -1,8 +1,20 @@
 // 条文を探す仕組み（画面に触れない部分。tests/search.mjs から直接呼べるようにしてある）
 import { LAWS, UNITS } from './data.mjs';
 
-const TAG = /<[^>]*>/g;
-export const strip = (s) => s.replace(TAG, '');
+// 条文のHTMLから、検索に使う文字列（タグのない文字だけ）を作る。
+// 作った文字列は照合に使うだけで、HTMLとして画面に出さない（出すときは data.mjs の HTML をそのまま使う）。
+// 「< から > まで」を数えながら落とすので、タグが入れ子になっていても取りこぼさない。
+const ENTITY = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+export function plain(s) {
+  let out = '';
+  let depth = 0;
+  for (const ch of s) {
+    if (ch === '<') depth++;
+    else if (ch === '>') { if (depth) depth--; }
+    else if (!depth) out += ch;
+  }
+  return out.replace(/&(?:amp|lt|gt|quot|#39);/g, (m) => ENTITY[m]);
+}
 
 // 全角と半角、大文字と小文字の違いを無くし、空白と約物を落とす
 export const norm = (s) =>
@@ -31,8 +43,8 @@ export function artQuery(q) {
 }
 
 // 検索に使う文字列を、読み込み時に一度だけ作る
-const BODY = UNITS.map((u) => norm(strip(`${u.a}${u.p}${u.c}${u.b}`)));
-const QUES = UNITS.map((u) => norm(strip(u.q)));
+const BODY = UNITS.map((u) => norm(plain(`${u.a}${u.p}${u.c}${u.b}`)));
+const QUES = UNITS.map((u) => norm(plain(u.q)));
 const LAWNAME = UNITS.map((u) => norm(LAWS[u.l].n + (u.o || '')));
 
 /**
