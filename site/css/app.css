@@ -59,6 +59,7 @@ details.q .qbody { font-size: 13px; line-height: 1.8; white-space: pre-wrap; bac
 /* ダウンロード */
 ul.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
 @media (max-width: 760px) { ul.files { grid-template-columns: 1fr; } }
+.fgroup { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-top: 4px; }
 .file { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--cream); }
 .file h3 { margin: 0 0 4px; font-size: 15px; color: var(--navy); }
 .file p { margin: 0 0 8px; font-size: 13px; color: var(--sub); }

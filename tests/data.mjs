@@ -13,19 +13,19 @@ const find = (law, art, ord) => UNITS.find((u) => LAWS[u.l].n === law && u.a ===
 t('markdown のファイルの数だけ科目がある', () => {
   const md = fs.readdirSync(path.join(root, 'markdown')).filter((f) => f.endsWith('.md'));
   assert.equal(LAWS.length, md.length);
-  assert.ok(LAWS.length >= 20, `${LAWS.length} 科目`);
+  assert.ok(LAWS.length >= 21, `${LAWS.length} 科目`);
 });
 
 t('科目名が法令名になっている', () => {
-  for (const n of ['日本国憲法', '商法', '船員法', '船舶法', '船舶安全法', '港則法', '造船法']) {
+  for (const n of ['日本国憲法', '民法', '商法', '船員法', '船舶法', '船舶安全法', '港則法', '造船法']) {
     assert.ok(LAWS.some((l) => l.n === n), `${n} がない`);
   }
   for (const l of LAWS) assert.doesNotMatch(l.n, /^\d/, l.n);
 });
 
 t('条文の数と、網掛けのある条文の数', () => {
-  assert.ok(UNITS.length > 2000, `条文等 ${UNITS.length}`);
-  assert.ok(UNITS.filter((u) => u.a).length > 2000, '条名のある単位が少ない');
+  assert.ok(UNITS.length > 3500, `条文等 ${UNITS.length}`);
+  assert.ok(UNITS.filter((u) => u.a).length > 3400, '条名のある単位が少ない');
   assert.ok(UNITS.filter((u) => u.m).length > 600, `網掛け ${UNITS.filter((u) => u.m).length}`);
   for (const u of UNITS) assert.ok(u.b || u.q, `中身のない単位: ${LAWS[u.l].n} ${u.a}`);
 });
@@ -33,6 +33,15 @@ t('条文の数と、網掛けのある条文の数', () => {
 t('出題年度は平成29年度〜令和8年度', () => {
   assert.deepEqual(YEARS, ['H29', 'H30', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8']);
   for (const y of YEARS) assert.ok(UNITS.some((u) => u.y.includes(y)), `${y} の出題が拾えていない`);
+});
+
+t('民法を収録している（第六百三十二条）', () => {
+  const u = find('民法', '第六百三十二条', '');
+  assert.match(u.b, /当事者の一方がある仕事を完成することを約し/);
+  assert.equal(u.m, 1);
+  assert.ok(u.y.includes('R7'), u.y.join(','));
+  assert.match(u.q, /◇R7-1\(4\)/);
+  assert.ok(UNITS.filter((x) => LAWS[x.l].n === '民法').length > 1000, '民法の条文が少ない');
 });
 
 t('条文の本文・見出し・出題ラベルを読めている（船舶法第一条）', () => {
@@ -66,7 +75,8 @@ t('口述試験の過去問題集が入っている', () => {
 });
 
 t('ダウンロードの一覧が pdf/ と合っている', () => {
-  assert.equal(FILES.length, 4);
+  assert.equal(FILES.length, 8);
+  assert.deepEqual([...new Set(FILES.map((f) => f.g))], ['民法を含む全20科目', '民法を除く19科目']);
   for (const f of FILES) {
     assert.ok(fs.existsSync(path.join(root, 'pdf', f.f)), `pdf/${f.f} がない`);
     assert.ok(f.pages > 100 && f.mb > 0, `${f.f} のページ数・大きさ`);
