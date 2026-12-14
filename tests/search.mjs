@@ -1,7 +1,7 @@
 // 条文の探し方（site/js/search.mjs）を見る
 import assert from 'node:assert/strict';
 import { LAWS, UNITS } from '../site/js/data.mjs';
-import { search, hitRe, kanji, artQuery, norm, strip } from '../site/js/search.mjs';
+import { search, hitRe, kanji, artQuery, norm, plain } from '../site/js/search.mjs';
 
 let fail = 0;
 const t = (name, fn) => { try { fn(); console.log('  ok  ', name); } catch (e) { fail++; console.log('  NG  ', name); console.log(e.message); } };
@@ -19,7 +19,7 @@ t('空白で区切ると、すべてを含むものだけ', () => {
   assert.ok(both.length < one.length && both.length > 0);
   for (const i of both) {
     const u = UNITS[i];
-    const s = norm(strip(`${u.a}${u.p}${u.c}${u.b}${u.q}${LAWS[u.l].n}${u.o}`));
+    const s = norm(plain(`${u.a}${u.p}${u.c}${u.b}${u.q}${LAWS[u.l].n}${u.o}`));
     assert.ok(s.includes('船籍港') && s.includes('測度'));
   }
 });
@@ -79,6 +79,14 @@ t('色を付けるための正規表現', () => {
   assert.ok(re.test('日本ニ船籍港ヲ定メ'));
   assert.ok(hitRe('4条').test('第四条'), '条名にも当たる');
   assert.equal(hitRe('   '), null);
+});
+
+t('タグを落とす処理は、入れ子や壊れたタグでも取りこぼさない', () => {
+  assert.equal(plain('<b>第一条</b>　堪航性'), '第一条　堪航性');
+  assert.equal(plain('<<b>b>船舶</b>'), '船舶');
+  assert.equal(plain('<mark>日本<u>船舶</u></mark>'), '日本船舶');
+  assert.equal(plain('a &amp; b &lt;c&gt;'), 'a & b <c>');
+  assert.doesNotMatch(plain('<scr<b>ipt>x</scr<b>ipt>'), /</);
 });
 
 process.exit(fail ? 1 : 0);
