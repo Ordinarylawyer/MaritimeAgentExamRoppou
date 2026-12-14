@@ -10,7 +10,15 @@ let shown = 0;
 // ---- ダウンロード ----------------------------------------------------------
 function files() {
   const ul = $('files');
+  let group = '';
   for (const f of FILES) {
+    if (f.g && f.g !== group) {
+      group = f.g;
+      const h = document.createElement('li');
+      h.className = 'fgroup';
+      h.textContent = group;
+      ul.append(h);
+    }
     const li = document.createElement('li');
     li.className = 'file';
     const h = document.createElement('h3');
@@ -167,7 +175,7 @@ function start() {
   $('q').addEventListener('input', later);
   for (const id of ['law', 'year', 'marked', 'withq']) $(id).addEventListener('change', run);
   $('more').addEventListener('click', () => draw(false));
-  $('built').textContent = `条文 ${UNITS.length.toLocaleString('ja-JP')}件・${LAWS.length}科目を収録（平成29年度〜令和8年度の出題実績）。`;
+  $('built').textContent = `条文 ${UNITS.length.toLocaleString('ja-JP')}件・${LAWS.length - 1}科目と口述試験過去問題集を収録（平成29年度〜令和8年度の出題実績）。`;
   run();
 }
 
